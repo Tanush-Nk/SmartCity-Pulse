@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartCity Pulse | NASA Space Apps 2025</title>
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Leaflet CSS -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+<!-- Plotly JS -->
+<script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+
+<style>
+body { font-family: Arial, sans-serif; margin:0; padding:0; }
+
+/* Hero Section */
+.hero {
+  position: relative;
+  background: url('hero.jpg') center/cover no-repeat;
+  height: 40vh; 
+  display:flex; 
+  justify-content:center; 
+  align-items:center; 
+  color:white; 
+  text-align:center;
+}
+.hero::before {
+  content:"";
+  position:absolute;
+  top:0; left:0;
+  width:100%; height:40vh;
+  background: rgba(0,0,0,0.5);
+}
+.hero div { position: relative; z-index: 1; }
+
+/* Sections */
+.section { padding:40px 20px; }
+
+/* Map */
+#map { height:350px; margin-bottom:30px; }
+
+/* Chart */
+#chart { height:350px; width:100%; margin-bottom:30px; }
+
+/* Footer */
+footer { background:#222; color:white; padding:20px 0; text-align:center; }
+
+/* Technology Cards */
+.card-tech { display:inline-block; margin:10px; text-align:center; }
+.card-tech img { width:40px; height:40px; }
+
+/* Responsive images */
+img.responsive { max-width:90%; height:auto; display:block; margin:auto; border-radius:10px; }
+</style>
+</head>
+<body>
+
+<!-- Hero Section -->
+<section class="hero">
+  <div>
+    <h1>SmartCity Pulse</h1>
+    <p>AI-Powered Urban Intelligence for Healthy Cities</p>
+  </div>
+</section>
+
+<!-- Project Summary -->
+<section class="section bg-light">
+  <div class="container">
+    <h2>Project Summary</h2>
+    <img src="project.jpg" alt="Project Summary" class="responsive mb-3">
+    <p>
+      SmartCity Pulse is an AI-powered urban intelligence platform integrating NASA Earth observation data, citizen input, and government planning tools to create healthier, more resilient cities. Citizens report issues in any language via a mobile/web app, which AI automatically translates and classifies. NASA datasets such as MODIS, Landsat, VIIRS, and Sentinel-5P visualize urban health, pollution hotspots, and infrastructure needs. City planners use a real-time dashboard to make informed decisions for sustainable urban development and climate-resilient planning.
+    </p>
+  </div>
+</section>
+
+<!-- How it Works -->
+<section class="section">
+  <div class="container">
+    <h2>How SmartCity Pulse Works</h2>
+    <img src="howitworks.jpg" alt="How It Works" class="responsive mb-3">
+    <ol>
+      <li><b>Citizen Feedback:</b> Submit issues (waste, air, traffic, water) in any language.</li>
+      <li><b>AI Translation & Analysis:</b> Feedback translated automatically and categorized.</li>
+      <li><b>NASA Data Integration:</b> MODIS, Landsat, VIIRS, Sentinel-5P overlays urban health metrics.</li>
+      <li><b>Dashboard Visualization:</b> Interactive map and charts display hotspots and trends.</li>
+      <li><b>Decision Support:</b> City planners take actions to improve health, resilience, and sustainability.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- Technology Stack -->
+<section class="section bg-light">
+  <div class="container">
+    <h2>Technology Stack</h2>
+    <div class="card-tech">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/c/c3/Python-logo-notext.svg" alt="Python"><p>Python</p>
+    </div>
+    <div class="card-tech">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/9/9a/Bootstrap_logo.svg" alt="Bootstrap"><p>Bootstrap</p>
+    </div>
+    <div class="card-tech">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/7/7e/Leaflet_logo.svg" alt="Leaflet.js"><p>Leaflet.js</p>
+    </div>
+    <div class="card-tech">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/2/20/Plotly_logo.png" alt="Plotly"><p>Plotly</p>
+    </div>
+    <div class="card-tech">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/1/19/MySQL_logo.svg" alt="MySQL"><p>MySQL</p>
+    </div>
+    <div class="card-tech">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/2/2d/Google_Cloud_logo.svg" alt="Google Cloud"><p>Google Cloud API</p>
+    </div>
+  </div>
+</section>
+
+<!-- NASA Datasets -->
+<section class="section">
+  <div class="container">
+    <h2>NASA Datasets Used</h2>
+    <ul>
+      <li><a href="https://modis.gsfc.nasa.gov/" target="_blank">MODIS (Vegetation & Temperature)</a></li>
+      <li><a href="https://landsat.gsfc.nasa.gov/" target="_blank">Landsat 8 & 9 (Urban Land Cover)</a></li>
+      <li><a href="https://viirs.gsfc.nasa.gov/" target="_blank">VIIRS Nighttime Lights</a></li>
+      <li><a href="https://sentinels.copernicus.eu/web/sentinel/missions/sentinel-5p" target="_blank">Sentinel-5P (Air Quality)</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- Interactive Dashboard -->
+<section class="section bg-light">
+  <div class="container">
+    <h2>Interactive Dashboard</h2>
+    <p>This map shows sample city issues collected from citizens:</p>
+    <div id="map"></div>
+    <p>This chart shows counts of different urban issues reported:</p>
+    <div id="chart"></div>
+  </div>
+</section>
+
+<!-- AI Multilingual Simulation -->
+<section class="section">
+  <div class="container">
+    <h2>AI Multilingual Simulation</h2>
+    <p>Type any issue in your language and see how the AI translates it:</p>
+    <input type="text" id="userText" class="form-control" placeholder="Type issue here">
+    <select id="lang" class="form-select mt-2">
+      <option value="en">English</option>
+      <option value="kn">Kannada</option>
+      <option value="hi">Hindi</option>
+    </select>
+    <button id="translateBtn" class="btn btn-primary mt-2">Translate</button>
+    <p class="mt-2"><b>Translated Output:</b> <span id="translatedText"></span></p>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 SmartCity Pulse | Developed by Tanush Naik | NASA Space Apps 2025</p>
+</footer>
+
+<!-- JS Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+window.onload = function() {
+  // Leaflet Map
+  var map = L.map('map').setView([12.91, 74.85], 13);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors'
+  }).addTo(map);
+
+  var issues = [
+      {lat:12.91, lng:74.85, text:'Waste accumulation'},
+      {lat:12.92, lng:74.86, text:'Air pollution hotspot'},
+      {lat:12.93, lng:74.84, text:'Traffic congestion'},
+      {lat:12.90, lng:74.83, text:'Water contamination'}
+  ];
+  issues.forEach(function(i){
+      L.marker([i.lat, i.lng]).addTo(map).bindPopup(i.text);
+  });
+
+  // Plotly Bar Chart
+  var data = [{
+      x:['Waste','Air','Traffic','Water'],
+      y:[20,15,10,5],
+      type:'bar',
+      marker:{color:['#ff5733','#33c1ff','#33ff57','#ff33c4']}
+  }];
+  var layout = {
+      title:'City Issues Count',
+      xaxis:{title:'Issue Type'},
+      yaxis:{title:'Number of Reports'},
+      margin: { t:50, r:30, l:50, b:50 }
+  };
+  Plotly.newPlot('chart', data, layout);
+
+  // Mock AI Translation
+  document.getElementById('translateBtn').addEventListener('click', function(){
+    var text = document.getElementById('userText').value;
+    var lang = document.getElementById('lang').value;
+    if(text.trim()==="") { alert("Please enter a text to translate!"); return; }
+    var translated = [${lang}] ${text};
+    document.getElementById('translated
